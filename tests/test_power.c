@@ -54,6 +54,16 @@ static double worse(double m, double d)
     return d <= m ? m : d;
 }
 
+/* worse keeps a NaN held in either argument, so an error seeded with NaN for a refused call stays
+ * NaN after finite values are folded in. */
+static void test_worse_keeps_nan(void)
+{
+    CHECK(isnan(worse(NAN, 1.0)));
+    CHECK(isnan(worse(1.0, NAN)));
+    CHECK(worse(1.0, 2.0) == 2.0);
+    CHECK(worse(2.0, 1.0) == 2.0);
+}
+
 static void start(int n, double *x)
 {
     for (int j = 0; j < n; j++) {
@@ -189,5 +199,6 @@ int main(void)
     RUN(test_rayleigh_error_falls_by_the_ratio_squared);
     RUN(test_rayleigh_error_falls_by_the_ratio_when_not_symmetric);
     RUN(test_residual_bounds_the_eigenvalue_error);
+    RUN(test_worse_keeps_nan);
     CHECK_DONE();
 }
