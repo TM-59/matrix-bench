@@ -38,6 +38,7 @@ The symmetric test matrix is $A = H \operatorname{diag}(\lambda) H$ with the ele
 | `test_rayleigh_error_falls_by_the_ratio_squared` | observed rate of $\lvert\rho(x_k) - \lambda_1\rvert$ over steps 5 to 25 for $A$ | within 2 % of $r^2 = 0.49$ |
 | `test_rayleigh_error_falls_by_the_ratio_when_not_symmetric` | observed rate of $\lvert\rho(x_k) - \mu_1\rvert$ over steps 10 to 40 for $B$ | within 2 % of $r = 0.8$ |
 | `test_residual_bounds_the_eigenvalue_error` | `power_iteration` on $A$ with $\tau = 10^{-6}, 10^{-9}, 10^{-12}$: $\lvert\rho - \lambda_1\rvert$ against the returned residual; the residual against $\tau\lvert\rho\rvert$ | $\le$ residual; $\le \tau\lvert\rho\rvert$ |
+| `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
 
