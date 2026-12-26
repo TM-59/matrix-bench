@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Observed rate per step against r = |lambda2 / lambda1|</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0.4</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="175.0" y1="44" x2="175.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="310.7" x2="700" y2="310.7" stroke="#e3e3e3"/>
+<text x="175.0" y="382" text-anchor="middle" fill="#444">0.5</text>
+<text x="62" y="314.7" text-anchor="end" fill="#444">0.3</text>
+<line x1="280.0" y1="44" x2="280.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="257.3" x2="700" y2="257.3" stroke="#e3e3e3"/>
+<text x="280.0" y="382" text-anchor="middle" fill="#444">0.6</text>
+<text x="62" y="261.3" text-anchor="end" fill="#444">0.6</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">0.7</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">0.9</text>
+<line x1="490.0" y1="44" x2="490.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="150.7" x2="700" y2="150.7" stroke="#e3e3e3"/>
+<text x="490.0" y="382" text-anchor="middle" fill="#444">0.8</text>
+<text x="62" y="154.7" text-anchor="end" fill="#444">1.2</text>
+<line x1="595.0" y1="44" x2="595.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="97.3" x2="700" y2="97.3" stroke="#e3e3e3"/>
+<text x="595.0" y="382" text-anchor="middle" fill="#444">0.9</text>
+<text x="62" y="101.3" text-anchor="end" fill="#444">1.5</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">1</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">1.8</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">r</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">observed rate</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#555555" stroke-width="2" points="70.0,292.9 700.0,186.2 "/>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="70.0,335.6 122.5,328.0 175.0,319.6 227.5,310.2 280.0,300.0 332.5,288.9 385.0,276.9 437.5,264.0 490.0,250.2 542.5,235.6 595.0,220.0 647.5,203.6 700.0,186.2 "/>
+<circle cx="175.0" cy="275.1" r="3.5" fill="#1f77b4"/>
+<circle cx="280.0" cy="257.3" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="239.6" r="3.5" fill="#1f77b4"/>
+<circle cx="490.0" cy="221.8" r="3.5" fill="#1f77b4"/>
+<circle cx="595.0" cy="204.0" r="3.5" fill="#1f77b4"/>
+<circle cx="175.0" cy="321.1" r="3.5" fill="#d62728"/>
+<circle cx="280.0" cy="300.5" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="277.1" r="3.5" fill="#d62728"/>
+<circle cx="490.0" cy="250.3" r="3.5" fill="#d62728"/>
+<circle cx="595.0" cy="219.9" r="3.5" fill="#d62728"/>
+<circle cx="490.0" cy="221.5" r="3.5" fill="#2ca02c"/>
+</g>
+<rect x="470" y="48" width="224" height="98" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="476" y1="60" x2="492" y2="60" stroke="#555555" stroke-width="2"/><text x="498" y="64" fill="#222">r</text>
+<line x1="476" y1="78" x2="492" y2="78" stroke="#aaaaaa" stroke-width="2"/><text x="498" y="82" fill="#222">r^2</text>
+<circle cx="484" cy="96" r="4" fill="#1f77b4"/><text x="498" y="100" fill="#222">direction, symmetric</text>
+<circle cx="484" cy="114" r="4" fill="#d62728"/><text x="498" y="118" fill="#222">Rayleigh, symmetric</text>
+<circle cx="484" cy="132" r="4" fill="#2ca02c"/><text x="498" y="136" fill="#222">direction, non-symmetric</text>
+</svg>

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Error of the Rayleigh quotient</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-16</text>
+<line x1="148.8" y1="44" x2="148.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="324.0" x2="700" y2="324.0" stroke="#e3e3e3"/>
+<text x="148.8" y="382" text-anchor="middle" fill="#444">5</text>
+<text x="62" y="328.0" text-anchor="end" fill="#444">-13</text>
+<line x1="227.5" y1="44" x2="227.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="284.0" x2="700" y2="284.0" stroke="#e3e3e3"/>
+<text x="227.5" y="382" text-anchor="middle" fill="#444">10</text>
+<text x="62" y="288.0" text-anchor="end" fill="#444">-10</text>
+<line x1="306.2" y1="44" x2="306.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="244.0" x2="700" y2="244.0" stroke="#e3e3e3"/>
+<text x="306.2" y="382" text-anchor="middle" fill="#444">15</text>
+<text x="62" y="248.0" text-anchor="end" fill="#444">-7</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">20</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">-4</text>
+<line x1="463.8" y1="44" x2="463.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="164.0" x2="700" y2="164.0" stroke="#e3e3e3"/>
+<text x="463.8" y="382" text-anchor="middle" fill="#444">25</text>
+<text x="62" y="168.0" text-anchor="end" fill="#444">-1</text>
+<line x1="542.5" y1="44" x2="542.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="124.0" x2="700" y2="124.0" stroke="#e3e3e3"/>
+<text x="542.5" y="382" text-anchor="middle" fill="#444">30</text>
+<text x="62" y="128.0" text-anchor="end" fill="#444">2</text>
+<line x1="621.2" y1="44" x2="621.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="84.0" x2="700" y2="84.0" stroke="#e3e3e3"/>
+<text x="621.2" y="382" text-anchor="middle" fill="#444">35</text>
+<text x="62" y="88.0" text-anchor="end" fill="#444">5</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">40</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">8</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">step k</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">log10 |rho - lambda1|</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<circle cx="70.0" cy="137.7" r="3.5" fill="#d62728"/>
+<circle cx="85.8" cy="147.4" r="3.5" fill="#d62728"/>
+<circle cx="101.5" cy="161.9" r="3.5" fill="#d62728"/>
+<circle cx="117.2" cy="172.3" r="3.5" fill="#d62728"/>
+<circle cx="133.0" cy="178.8" r="3.5" fill="#d62728"/>
+<circle cx="148.8" cy="183.5" r="3.5" fill="#d62728"/>
+<circle cx="164.5" cy="187.7" r="3.5" fill="#d62728"/>
+<circle cx="180.2" cy="191.9" r="3.5" fill="#d62728"/>
+<circle cx="196.0" cy="196.0" r="3.5" fill="#d62728"/>
+<circle cx="211.8" cy="200.1" r="3.5" fill="#d62728"/>
+<circle cx="227.5" cy="204.3" r="3.5" fill="#d62728"/>
+<circle cx="243.2" cy="208.4" r="3.5" fill="#d62728"/>
+<circle cx="259.0" cy="212.5" r="3.5" fill="#d62728"/>
+<circle cx="274.8" cy="216.6" r="3.5" fill="#d62728"/>
+<circle cx="290.5" cy="220.8" r="3.5" fill="#d62728"/>
+<circle cx="306.2" cy="224.9" r="3.5" fill="#d62728"/>
+<circle cx="322.0" cy="229.0" r="3.5" fill="#d62728"/>
+<circle cx="337.8" cy="233.2" r="3.5" fill="#d62728"/>
+<circle cx="353.5" cy="237.3" r="3.5" fill="#d62728"/>
+<circle cx="369.2" cy="241.4" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="245.6" r="3.5" fill="#d62728"/>
+<circle cx="400.8" cy="249.7" r="3.5" fill="#d62728"/>
+<circle cx="416.5" cy="253.8" r="3.5" fill="#d62728"/>
+<circle cx="432.2" cy="258.0" r="3.5" fill="#d62728"/>
+<circle cx="448.0" cy="262.1" r="3.5" fill="#d62728"/>
+<circle cx="463.8" cy="266.2" r="3.5" fill="#d62728"/>
+<circle cx="479.5" cy="270.3" r="3.5" fill="#d62728"/>
+<circle cx="495.2" cy="274.5" r="3.5" fill="#d62728"/>
+<circle cx="511.0" cy="278.6" r="3.5" fill="#d62728"/>
+<circle cx="526.8" cy="282.7" r="3.5" fill="#d62728"/>
+<circle cx="542.5" cy="286.9" r="3.5" fill="#d62728"/>
+<circle cx="558.2" cy="291.0" r="3.5" fill="#d62728"/>
+<circle cx="574.0" cy="295.1" r="3.5" fill="#d62728"/>
+<circle cx="589.8" cy="299.3" r="3.5" fill="#d62728"/>
+<circle cx="605.5" cy="303.4" r="3.5" fill="#d62728"/>
+<circle cx="621.2" cy="307.5" r="3.5" fill="#d62728"/>
+<circle cx="637.0" cy="311.7" r="3.5" fill="#d62728"/>
+<circle cx="652.8" cy="315.8" r="3.5" fill="#d62728"/>
+<circle cx="668.5" cy="319.9" r="3.5" fill="#d62728"/>
+<circle cx="684.2" cy="323.9" r="3.5" fill="#d62728"/>
+<circle cx="700.0" cy="328.3" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="148.8,183.5 700.0,328.0 "/>
+<circle cx="70.0" cy="142.1" r="3.5" fill="#2ca02c"/>
+<circle cx="85.8" cy="141.8" r="3.5" fill="#2ca02c"/>
+<circle cx="101.5" cy="141.4" r="3.5" fill="#2ca02c"/>
+<circle cx="117.2" cy="142.6" r="3.5" fill="#2ca02c"/>
+<circle cx="133.0" cy="143.1" r="3.5" fill="#2ca02c"/>
+<circle cx="148.8" cy="147.5" r="3.5" fill="#2ca02c"/>
+<circle cx="164.5" cy="145.7" r="3.5" fill="#2ca02c"/>
+<circle cx="180.2" cy="157.0" r="3.5" fill="#2ca02c"/>
+<circle cx="196.0" cy="148.7" r="3.5" fill="#2ca02c"/>
+<circle cx="211.8" cy="161.6" r="3.5" fill="#2ca02c"/>
+<circle cx="227.5" cy="151.8" r="3.5" fill="#2ca02c"/>
+<circle cx="243.2" cy="158.9" r="3.5" fill="#2ca02c"/>
+<circle cx="259.0" cy="154.9" r="3.5" fill="#2ca02c"/>
+<circle cx="274.8" cy="159.7" r="3.5" fill="#2ca02c"/>
+<circle cx="290.5" cy="157.9" r="3.5" fill="#2ca02c"/>
+<circle cx="306.2" cy="161.4" r="3.5" fill="#2ca02c"/>
+<circle cx="322.0" cy="160.8" r="3.5" fill="#2ca02c"/>
+<circle cx="337.8" cy="163.5" r="3.5" fill="#2ca02c"/>
+<circle cx="353.5" cy="163.7" r="3.5" fill="#2ca02c"/>
+<circle cx="369.2" cy="165.8" r="3.5" fill="#2ca02c"/>
+<circle cx="385.0" cy="166.4" r="3.5" fill="#2ca02c"/>
+<circle cx="400.8" cy="168.3" r="3.5" fill="#2ca02c"/>
+<circle cx="416.5" cy="169.1" r="3.5" fill="#2ca02c"/>
+<circle cx="432.2" cy="170.7" r="3.5" fill="#2ca02c"/>
+<circle cx="448.0" cy="171.7" r="3.5" fill="#2ca02c"/>
+<circle cx="463.8" cy="173.3" r="3.5" fill="#2ca02c"/>
+<circle cx="479.5" cy="174.4" r="3.5" fill="#2ca02c"/>
+<circle cx="495.2" cy="175.8" r="3.5" fill="#2ca02c"/>
+<circle cx="511.0" cy="177.0" r="3.5" fill="#2ca02c"/>
+<circle cx="526.8" cy="178.4" r="3.5" fill="#2ca02c"/>
+<circle cx="542.5" cy="179.6" r="3.5" fill="#2ca02c"/>
+<circle cx="558.2" cy="180.9" r="3.5" fill="#2ca02c"/>
+<circle cx="574.0" cy="182.2" r="3.5" fill="#2ca02c"/>
+<circle cx="589.8" cy="183.5" r="3.5" fill="#2ca02c"/>
+<circle cx="605.5" cy="184.8" r="3.5" fill="#2ca02c"/>
+<circle cx="621.2" cy="186.1" r="3.5" fill="#2ca02c"/>
+<circle cx="637.0" cy="187.4" r="3.5" fill="#2ca02c"/>
+<circle cx="652.8" cy="188.7" r="3.5" fill="#2ca02c"/>
+<circle cx="668.5" cy="190.0" r="3.5" fill="#2ca02c"/>
+<circle cx="684.2" cy="191.3" r="3.5" fill="#2ca02c"/>
+<circle cx="700.0" cy="192.5" r="3.5" fill="#2ca02c"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="148.8,147.5 700.0,192.8 "/>
+</g>
+<rect x="470" y="48" width="224" height="80" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<circle cx="484" cy="60" r="4" fill="#d62728"/><text x="498" y="64" fill="#222">symmetric, r = 0.7</text>
+<line x1="476" y1="78" x2="492" y2="78" stroke="#d62728" stroke-width="2"/><text x="498" y="82" fill="#222">slope 2 log10 0.7</text>
+<circle cx="484" cy="96" r="4" fill="#2ca02c"/><text x="498" y="100" fill="#222">non-symmetric, r = 0.8</text>
+<line x1="476" y1="114" x2="492" y2="114" stroke="#2ca02c" stroke-width="2"/><text x="498" y="118" fill="#222">slope log10 0.8</text>
+</svg>
