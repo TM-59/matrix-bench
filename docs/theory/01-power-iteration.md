@@ -60,7 +60,7 @@ So stopping the iteration when the residual $\lVert A x_k - \rho(x_k) x_k \rVert
 
 ![Error of the eigenvalue and the residual against the step](figures/residual.svg)
 
-*Figure: $\log_{10}\lvert\rho(x_k) - \lambda_1\rvert$ (the true error) and $\log_{10}\lVert A x_k - \rho x_k \rVert$ (the computable bound) against $k$ for the symmetric matrix. The bound always lies above the error; the error falls at $r^2$ and the residual at $r$.*
+*Figure: $\log_{10}\lvert\rho(x_k) - \lambda_1\rvert$ (the true error) and $\log_{10}\lVert A x_k - \rho x_k \rVert$ (the computable bound) against $k$ for the symmetric matrix. From the first step on the bound lies above the error; at step 0 the eigenvalue nearest to $\rho$ is not $\lambda_1$, and the theorem bounds the distance to the nearest one, which holds at every step ([figures/values.md](figures/values.md)). The error falls at $r^2$ and the residual at $r$.*
 
 **Assumptions and where they break.** Symmetric (or normal) $A$. For a general matrix the residual only bounds the error after multiplying by the condition number of the eigenvector matrix (Bauer–Fike theorem), which can be large. The bound does not say which eigenvalue is close; that comes from S01.
 
