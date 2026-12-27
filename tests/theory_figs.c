@@ -253,7 +253,8 @@ int main(int argc, char **argv)
                     "do not edit by hand.\n\nSymmetric matrix H diag(10, lambda2, 3, 1, -0.5) H with "
                     "u = (1, 2, 3, 4, 5); non-symmetric S diag(5, -4, 2, 1) S^-1; start (1, ..., 1) "
                     "/ sqrt(n).\n\n| Figure | Point | Value |\n|---|---|---|\n");
-    int bad = convergence() | rate() | rayleigh() | residual();
+    int bad = convergence() | rate() | rayleigh() | residual() |
+              figs_qr();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

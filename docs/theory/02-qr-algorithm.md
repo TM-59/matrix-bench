@@ -24,7 +24,7 @@ Power iteration finds one eigenvalue. The QR algorithm finds all of them at once
 
 ![Computed eigenvalues of two matrices](figures/qr-spectra.svg)
 
-*Figure: the eigenvalues of a random circulant matrix with 32 rows in the complex plane, by the QR algorithm (dots) and as the Fourier transform of its first row (circles joined in the order of the frequency).*
+*Figure: the eigenvalues of a random circulant matrix with 32 rows in the complex plane, by the QR algorithm (dots) and as the Fourier transform of its first row (corners of the grey line, which joins them in the order of the frequency).*
 
 **Assumptions and where they break.** The bound is on $E$, not on the eigenvalues. For symmetric and other normal matrices no eigenvalue moves by more than $\lVert E \rVert$, but for matrices with nearly dependent eigenvectors small $E$ can move them far; the matrices of the test are chosen so that this does not happen. No proof of convergence is known for the shifts used here for all matrices; they fail for some special ones, which is why every tenth step uses other shifts.
 
