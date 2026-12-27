@@ -256,7 +256,8 @@ int main(int argc, char **argv)
     int bad = convergence() | rate() | rayleigh() | residual() |
               figs_qr() |
               figs_svd() |
-              figs_condition();
+              figs_condition() |
+              figs_cg();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
