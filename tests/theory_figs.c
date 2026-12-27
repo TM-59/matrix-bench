@@ -1,8 +1,9 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every curve is computed by src/power.c; nothing is drawn by hand. */
+ * Every curve is computed by src/power.c; the other models are in tests/figs_*.c. */
 #include "../src/power.h"
 #include "../src/svg.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -12,9 +13,9 @@ enum { N = 5, M = 4, STEPS = 60 };
 static const double U[N] = {1, 2, 3, 4, 5};
 static const double MU[M] = {5, -4, 2, 1};
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -118,7 +119,7 @@ static int convergence(void)
     }
     Chart c = {"Power iteration: error of the direction", "step k", "log10 tan(angle to v1)", 0,
                STEPS, -18, 14, NULL, 0, 8};
-    return svg_plot(path("convergence.svg"), &c, s, 6);
+    return svg_plot(fig_path("convergence.svg"), &c, s, 6);
 }
 
 /* S01 and S02: observed rates against r. */
@@ -156,7 +157,7 @@ static int rate(void)
                    {"direction, non-symmetric", nx, ny, 1, "#2ca02c", SVG_DOTS}};
     Chart c = {"Observed rate per step against r = |lambda2 / lambda1|", "r", "observed rate", 0.4,
                1.0, 0, 1.8, NULL, 0, 6};
-    return svg_plot(path("rate.svg"), &c, s, 5);
+    return svg_plot(fig_path("rate.svg"), &c, s, 5);
 }
 
 /* S02: log10 |rho - lambda1| for the symmetric and the non-symmetric matrix. */
@@ -186,7 +187,7 @@ static int rayleigh(void)
                    {"slope log10 0.8", gx, gn, 2, "#2ca02c", SVG_LINE}};
     Chart c = {"Error of the Rayleigh quotient", "step k", "log10 |rho - lambda1|", 0, 40, -16, 8,
                NULL, 0, 8};
-    return svg_plot(path("rayleigh.svg"), &c, s, 4);
+    return svg_plot(fig_path("rayleigh.svg"), &c, s, 4);
 }
 
 /* S03: the true error and the residual bound against the step. */
@@ -233,7 +234,7 @@ static int residual(void)
                    {"error |rho - lambda1|", kx, le, last + 1, "#d62728", SVG_LINE_DOTS}};
     Chart c = {"Residual bound for the symmetric matrix, r = 0.7", "step k", "log10", 0, STEPS, -18,
                6, NULL, 0, 6};
-    return svg_plot(path("residual.svg"), &c, s, 2);
+    return svg_plot(fig_path("residual.svg"), &c, s, 2);
 }
 
 int main(int argc, char **argv)
@@ -243,7 +244,7 @@ int main(int argc, char **argv)
         return 2;
     }
     strcpy(dir, argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         perror("values.md");
         return 1;
