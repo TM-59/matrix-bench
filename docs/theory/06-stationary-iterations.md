@@ -20,7 +20,7 @@ For the second difference matrix with $n$ rows $\rho(G_J) = \cos\frac{\pi}{n+1}$
 
 **Code.** `jacobi_step` and `gauss_seidel_step` in `src/stationary.c`; `iteration_matrix` applies a step to the unit vectors, `spectral_radius` uses the QR algorithm ([S05](02-qr-algorithm.md)).
 
-**Numerical check.** `test_observed_rate_is_the_spectral_radius`: for $n = 5, 10, 15, 20$ the radius from the QR algorithm is $\cos\frac{\pi}{n+1}$ or its square within a relative $1 \times 10^{-10}$, and the mean factor per step of the observed error agrees within $1 \times 10^{-6}$. `test_divergence_at_the_spectral_radius`: a matrix with $\rho(G_J) = 1.6$ diverges at this rate. `test_wrong_input`: a zero on the diagonal and wrong sizes.
+**Numerical check.** `test_observed_rate_is_the_spectral_radius`: for $n = 5, 10, 15, 20$ the radius from the QR algorithm is $\cos\frac{\pi}{n+1}$ or its square within a relative $1 \times 10^{-10}$, and the mean factor per step of the observed error (steps 20 to 30 for $n = 5$, 320 to 480 for $n = 20$) agrees within $1 \times 10^{-6}$. (The first run took half as many steps for Gauss–Seidel; for $n = 5$ the second eigenvalue was still visible at $3.5 \times 10^{-5}$. The tolerance was kept and the steps doubled.) `test_divergence_at_the_spectral_radius`: a matrix with $\rho(G_J) = 1.6$ diverges at this rate. `test_wrong_input`: a zero on the diagonal and wrong sizes.
 
 ## S17 — Which of the two is faster
 
@@ -52,7 +52,7 @@ For the second difference matrix with $n$ rows $\rho(G_J) = \cos\frac{\pi}{n+1}$
 
 **Code.** `dominance` computes $q$.
 
-**Numerical check.** `test_diagonal_dominance_contracts`: for 30 random matrices with $q = 0.5$, $0.9$ and $0.99$ the largest error falls by the factor $q$ or more in each of up to 20 steps of both methods (rounding allowance $10^{-14}$). `test_positive_definite_matrices`: for 30 random positive definite matrices with $\kappa = 100$ the radius of Gauss–Seidel is below 1 and $e^{\mathsf T}Ae$ falls in each of 50 steps, while Jacobi diverges for some.
+**Numerical check.** `test_diagonal_dominance_contracts`: for 30 random matrices with $q = 0.5$, $0.9$ and $0.99$ the largest error falls by the factor $q$ or more in each of up to 20 steps of both methods (rounding allowance $10^{-14}$). `test_positive_definite_matrices`: for 30 random positive definite matrices with $\kappa = 100$ the radius of Gauss–Seidel is below 1 and $e^{\mathsf T}Ae$ falls in each of 50 steps, while Jacobi diverges for all 30.
 
 ## References
 

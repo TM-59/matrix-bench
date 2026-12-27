@@ -51,7 +51,7 @@ static void test_observed_rate_is_the_spectral_radius(void)
         CHECK_REL(radius(n, a, gauss_seidel_step), c * c, 1e-10);
         int from = 2 * n * n / 5 * 2, to = from * 3 / 2; /* 20 to 30 steps for n = 5, 320 to 480 for 20 */
         CHECK_REL(observed_rate(n, a, jacobi_step, from, to, &seed), c, 1e-6);
-        CHECK_REL(observed_rate(n, a, gauss_seidel_step, from / 2, to / 2, &seed), c * c, 1e-6);
+        CHECK_REL(observed_rate(n, a, gauss_seidel_step, from, to, &seed), c * c, 1e-6);
     }
 }
 
