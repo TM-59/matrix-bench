@@ -48,7 +48,7 @@ with equality for $\delta A = -\varepsilon\sigma_1 u_n v_n^{\mathsf T}$ and $b =
 
 $$\kappa(H_n) \sim C\,\frac{(1 + \sqrt2)^{4n}}{\sqrt n} .$$
 
-Each further row costs about one and a half digits, and with $n = 12$ nothing is left of the 16 digits of a double.
+Each further row costs about one and a half digits, and with $n = 12$ almost nothing is left of the 16 digits of a double.
 
 ![Condition number and error for the Hilbert matrix](figures/condition-hilbert.svg)
 
