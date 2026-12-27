@@ -10,6 +10,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 
 1. [Power iteration and the dominant eigenvalue](01-power-iteration.md) — test matrices with a known spectrum, the convergence of the direction at the rate $r$, the Rayleigh quotient at the rate $r^2$ (symmetric) or $r$ (general), the residual bound
 2. [The QR algorithm for all eigenvalues](02-qr-algorithm.md) — steps without a shift, the real Schur form, Wilkinson's shift
+3. [Singular values and low-rank approximation](03-svd.md) — the decomposition, the error of the first k terms, why nothing of that rank is closer
 
 ## How the pieces depend on each other
 
@@ -21,6 +22,9 @@ flowchart TD
     S01 --> S04["S04 plain QR steps: entries below the diagonal fall at the rate |l(i+1)/l(i)|"]
     S04 --> S05["S05 double shifts: real Schur form, all eigenvalues"]
     S04 --> S06["S06 Wilkinson's shift: cubic for symmetric matrices"]
+    S05 --> S07["S07 singular values: roots of the eigenvalues of A^T A"]
+    S07 --> S08["S08 rank k error: sigma(k+1)"]
+    S08 --> S09["S09 Eckart-Young: no matrix of rank k is closer"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -33,6 +37,9 @@ flowchart TD
 | S04 | $A_k = Q_kR_k$, $A_{k+1} = R_kQ_k$ becomes triangular with the eigenvalues in descending order of modulus; the entry below the diagonal in column $i$ falls by $\lvert\lambda_{i+1}/\lambda_i\rvert$ per step | [2](02-qr-algorithm.md) | `figures/qr-plain.svg` | `src/qr.c#hessenberg`, `src/qr.c#qr_step` | `tests/test_qr.c#test_plain_steps_converge_at_the_ratios` |
 | S05 | Every real matrix is orthogonally similar to a triangular one with $2 \times 2$ blocks for complex pairs; the shifted QR algorithm finds it and all eigenvalues | [2](02-qr-algorithm.md) | `figures/qr-spectra.svg` | `src/qr.c#qr_eigenvalues` | `tests/test_qr.c#test_symmetric_spectra`, `tests/test_qr.c#test_rosser_matrix`, `tests/test_qr.c#test_triangular_matrix_in_disguise`, `tests/test_qr.c#test_complex_eigenvalues_of_a_circulant_matrix` |
 | S06 | With Wilkinson's shift the last entry $e$ below the diagonal of a symmetric tridiagonal matrix converges at least quadratically, nearly always as $O(e^3)$ | [2](02-qr-algorithm.md) | `figures/qr-shift.svg` | `src/qr.c#wilkinson_shift`, `src/qr.c#qr_step` | `tests/test_qr.c#test_wilkinson_shift_converges_faster_than_squares` |
+| S07 | $A = U\Sigma V^{\mathsf T}$ with orthonormal $U$, $V$; the $\sigma_i^2$ are the eigenvalues of $A^{\mathsf T}A$ | [3](03-svd.md) | `figures/svd-values.svg` | `src/svd.c#svd` | `tests/test_svd.c#test_factors_multiply_back`, `tests/test_svd.c#test_known_singular_values`, `tests/test_svd.c#test_squares_are_eigenvalues_of_the_gram_matrix`, `tests/test_svd.c#test_singular_and_wrong_input` |
+| S08 | $\lVert A - A_k \rVert_2 = \sigma_{k+1}$ and $\lVert A - A_k \rVert_F^2 = \sum_{i>k} \sigma_i^2$ | [3](03-svd.md) | `figures/svd-error.svg` | `src/svd.c#low_rank` | `tests/test_svd.c#test_eckart_young_error` |
+| S09 | No matrix of rank at most $k$ is closer to $A$ than $A_k$, in either norm | [3](03-svd.md) | `figures/svd-rivals.svg` | `src/svd.c#low_rank` | `tests/test_svd.c#test_no_other_matrix_of_that_rank_is_closer` |
 
 ## Checks and tolerances
 
@@ -52,6 +59,12 @@ The symmetric test matrix is $A = H \operatorname{diag}(\lambda) H$ with the ele
 | `test_complex_eigenvalues_of_a_circulant_matrix` | a random circulant matrix ($n = 32$) against the Fourier transform of its first row | $1 \times 10^{-10}$ (absolute) |
 | all four of these | entries below the $2 \times 2$ blocks; trace and Frobenius norm; double steps | exactly 0; $1 \times 10^{-13}$ (relative); $\le 3n$ |
 | `test_wilkinson_shift_converges_faster_than_squares` | five matrices with the eigenvalues 1 to 12: $e_{k+1}$ against $e_k^2$ from $e_k \le 0.1$ on; steps to $e < 10^{-12}$; the last entry against an integer | $\le$; $\le 12$; $1 \times 10^{-10}$ |
+| `test_factors_multiply_back` | $U$, $V$ orthonormal; $U\Sigma V^{\mathsf T}$ against $A$; sweeps; four shapes up to $64 \times 30$ | $1 \times 10^{-12}$; $1 \times 10^{-12}$ (relative); $\le 15$ |
+| `test_known_singular_values` | the $41 \times 40$ difference matrix against $2\sin\frac{k\pi}{82}$; $1, \dots, 10^{-11}$ put into a $20 \times 12$ matrix | $1 \times 10^{-12}$; $1 \times 10^{-14}$ (absolute) |
+| `test_squares_are_eigenvalues_of_the_gram_matrix` | $\sigma_i^2$ against the eigenvalues of $A^{\mathsf T}A$ by the QR algorithm | $10^{-12}\sigma_1^2$ |
+| `test_eckart_young_error` | $\lVert A - A_k \rVert_2$, as the root of an eigenvalue by the QR algorithm, against $\sigma_{k+1}$; the Frobenius norm against the rest of the $\sigma_i$; all $k$ | $1 \times 10^{-10}$ (absolute) |
+| `test_no_other_matrix_of_that_rank_is_closer` | 800 matrices of rank 1 to 4 against the error of $A_k$; the closest of them | none below $1 - 10^{-12}$; $< 1.01$ |
+| `test_singular_and_wrong_input` | a matrix of rank 1 against $\sqrt{70}$ and 0; the zero matrix; wrong sizes | $1 \times 10^{-14}$; exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
