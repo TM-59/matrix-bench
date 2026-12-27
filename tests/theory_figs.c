@@ -254,7 +254,8 @@ int main(int argc, char **argv)
                     "u = (1, 2, 3, 4, 5); non-symmetric S diag(5, -4, 2, 1) S^-1; start (1, ..., 1) "
                     "/ sqrt(n).\n\n| Figure | Point | Value |\n|---|---|---|\n");
     int bad = convergence() | rate() | rayleigh() | residual() |
-              figs_qr();
+              figs_qr() |
+              figs_svd();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

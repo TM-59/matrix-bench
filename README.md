@@ -43,6 +43,20 @@ Factor $A = QR$, multiply in the other order, repeat: the matrix keeps its eigen
 
 The tolerance is $1 \times 10^{-10}$ (absolute) for all of them.
 
+### Singular values and low-rank approximation
+
+$A = U\Sigma V^{\mathsf T}$, computed by rotating pairs of columns until all are perpendicular. The first $k$ terms are the best approximation of rank $k$, and its error is the next singular value ([src/svd.c](src/svd.c), theory in [docs/theory/03-svd.md](docs/theory/03-svd.md)).
+
+![Error of the best approximation against the rank](docs/theory/figures/svd-error.svg)
+
+| Check | Predicted | Measured |
+|---|---|---|
+| $\lVert A - A_k \rVert_2$, random $20 \times 12$ matrix, $k = 0, \dots, 11$ | $\sigma_{k+1}$ | within $5.3 \times 10^{-15}$ (tolerance $1 \times 10^{-10}$) |
+| $\lVert A - A_k \rVert_F$ | $\sqrt{\sigma_{k+1}^2 + \dots + \sigma_n^2}$ | within $5.3 \times 10^{-15}$ (tolerance $1 \times 10^{-10}$) |
+| 800 other matrices of rank 1 to 4 | none closer | none closer |
+
+The 2-norm in this table is the root of the largest eigenvalue of $E^{\mathsf T}E$ by the QR algorithm, not a singular value.
+
 ## Running
 
 ```sh
@@ -57,7 +71,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Linear algebra and numerical analysis: Singular value decomposition and low-rank approximation, Condition number and error amplification, Conjugate gradient convergence, Jacobi and Gauss–Seidel iteration, Newton–Cotes and Gauss quadrature orders, Runge phenomenon and Chebyshev nodes, Gershgorin circle theorem.
+Linear algebra and numerical analysis: Condition number and error amplification, Conjugate gradient convergence, Jacobi and Gauss–Seidel iteration, Newton–Cotes and Gauss quadrature orders, Runge phenomenon and Chebyshev nodes, Gershgorin circle theorem.
 
 ## License
 

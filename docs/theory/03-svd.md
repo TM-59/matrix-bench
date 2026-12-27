@@ -42,7 +42,7 @@ $$\lVert A - A_k \rVert_2 = \sigma_{k+1}, \qquad \lVert A - A_k \rVert_F = \sqrt
 
 ![Errors of other matrices of the same rank](figures/svd-rivals.svg)
 
-*Figure: the errors of matrices of rank 3 whose column space is the best one plus a random change of size $h$, divided by the smallest possible error. The points approach 1 from above as $h$ gets smaller.*
+*Figure: the errors of matrices of rank 3 whose column space is the best one plus a random change of size $h$, as the relative excess over the smallest possible error. All are above it, and the excess falls about like $h^2$, as it does beside a minimum.*
 
 **Assumptions and where they break.** In the 2-norm the best $B$ is not unique. For other measures of error, for instance the largest entry, or with missing entries, the truncated decomposition is in general not the best.
 

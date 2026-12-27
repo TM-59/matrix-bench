@@ -64,3 +64,16 @@ Symmetric matrix H diag(10, lambda2, 3, 1, -0.5) H with u = (1, 2, 3, 4, 5); non
 | qr shift | no shift, step 28 | 3.271e-07 |
 | qr shift | no shift, step 29 | 1.636e-07 |
 | qr shift | no shift, step 30 | 8.178e-08 |
+| svd values | kernel 1 / (1 + (x - y)^2) | 17 sweeps, sigma_1 = 26.6472, 11 of 30 above 1e-10 sigma_1 |
+| svd values | difference matrix | 9 sweeps, sigma_1 = 1.9974, 30 of 30 above 1e-10 sigma_1 |
+| svd values | random matrix | 9 sweeps, sigma_1 = 6.6603, 30 of 30 above 1e-10 sigma_1 |
+| svd error | k = 0 | 2-norm 4.126868, sigma_(k+1) 4.126868, Frobenius 9.205872 |
+| svd error | k = 3 | 2-norm 3.167240, sigma_(k+1) 3.167240, Frobenius 6.575612 |
+| svd error | k = 6 | 2-norm 2.368507, sigma_(k+1) 2.368507, Frobenius 4.214128 |
+| svd error | k = 9 | 2-norm 1.631486, sigma_(k+1) 1.631486, Frobenius 2.240807 |
+| svd error | k = 12 | 2-norm 0.000000, sigma_(k+1) 0.000000, Frobenius 0.000000 |
+| svd error | all k | largest distance from the theory 1.2e-14 |
+| svd rivals | rank 3, h = 1e-03 | excess 2.40e-07 (2-norm), 2.63e-06 (Frobenius) |
+| svd rivals | rank 3, h = 1e-02 | excess 1.10e-06 (2-norm), 1.93e-04 (Frobenius) |
+| svd rivals | rank 3, h = 1e-01 | excess 9.27e-04 (2-norm), 1.87e-02 (Frobenius) |
+| svd rivals | rank 3, h = 1e+00 | excess 2.32e-01 (2-norm), 2.35e-01 (Frobenius) |
