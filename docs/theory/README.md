@@ -12,6 +12,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 2. [The QR algorithm for all eigenvalues](02-qr-algorithm.md) — steps without a shift, the real Schur form, Wilkinson's shift
 3. [Singular values and low-rank approximation](03-svd.md) — the decomposition, the error of the first k terms, why nothing of that rank is closer
 4. [Condition number and error amplification](04-condition.md) — a wrong right side, a wrong matrix, the Hilbert matrix
+5. [Conjugate gradients](05-conjugate-gradients.md) — steps and distinct eigenvalues, the best point of a growing space, the square root of the condition number
 
 ## How the pieces depend on each other
 
@@ -29,6 +30,9 @@ flowchart TD
     S07 --> S10["S10 a wrong right side: at most kappa = sigma(1) / sigma(n)"]
     S10 --> S11["S11 a wrong matrix: kappa e / (1 - kappa e)"]
     S10 --> S12["S12 Hilbert matrix: kappa grows like (1 + sqrt 2)^(4n)"]
+    S14["S14 CG: the best point of the Krylov space"] --> S13["S13 m distinct eigenvalues: m steps"]
+    S14 --> S15["S15 error at most 2 ((sqrt kappa - 1) / (sqrt kappa + 1))^k"]
+    S10 --> S15
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -47,6 +51,9 @@ flowchart TD
 | S10 | $\lVert\delta x\rVert/\lVert x\rVert \le \kappa\,\lVert\delta b\rVert/\lVert b\rVert$ with $\kappa = \sigma_1/\sigma_n$, and equality for $b = u_1$, $\delta b \parallel u_n$ | [4](04-condition.md) | `figures/condition-amplification.svg` | `src/condition.c#condition_number`, `src/condition.c#lu_factor`, `src/condition.c#lu_solve` | `tests/test_condition.c#test_amplification_of_the_right_side`, `tests/test_condition.c#test_singular_and_wrong_input` |
 | S11 | A change of $A$ by the relative size $\varepsilon$ moves the solution by at most $\kappa\varepsilon/(1 - \kappa\varepsilon)$, and this is reached | [4](04-condition.md) | `figures/condition-matrix.svg` | `src/condition.c#lu_factor`, `src/condition.c#lu_solve` | `tests/test_condition.c#test_perturbation_of_the_matrix` |
 | S12 | $\kappa(H_n) \sim C(1 + \sqrt2)^{4n}/\sqrt n$ for the Hilbert matrix | [4](04-condition.md) | `figures/condition-hilbert.svg` | `src/condition.c#hilbert`, `src/condition.c#hilbert_inverse` | `tests/test_condition.c#test_hilbert_condition_two_ways`, `tests/test_condition.c#test_hilbert_condition_grows_exponentially`, `tests/test_condition.c#test_digits_lost_by_elimination` |
+| S13 | Conjugate gradients ends after as many steps as $A$ has distinct eigenvalues | [5](05-conjugate-gradients.md) | `figures/cg-distinct.svg` | `src/cg.c#cg_start`, `src/cg.c#cg_step` | `tests/test_cg.c#test_steps_equal_the_number_of_distinct_eigenvalues`, `tests/test_cg.c#test_wrong_input` |
+| S14 | Residuals are perpendicular, directions conjugate, and $x_k$ is the best point of $\mathrm{span}\{b, \dots, A^{k-1}b\}$ | [5](05-conjugate-gradients.md) | `figures/cg-orthogonal.svg` | `src/cg.c#cg_step` | `tests/test_cg.c#test_residuals_and_directions`, `tests/test_cg.c#test_best_point_of_the_krylov_space` |
+| S15 | $\lVert e_k\rVert_A \le \frac{2}{q^k + q^{-k}}\lVert e_0\rVert_A$ with $q = \frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}$, reached for special problems; steepest descent has $\big(\frac{\kappa - 1}{\kappa + 1}\big)^k$ | [5](05-conjugate-gradients.md) | `figures/cg-bound.svg` | `src/cg.c#cg_bound`, `src/cg.c#steepest_bound`, `src/cg.c#steepest_step`, `src/cg.c#a_norm` | `tests/test_cg.c#test_error_stays_below_the_bound`, `tests/test_cg.c#test_chebyshev_spectrum_reaches_the_bound`, `tests/test_cg.c#test_steepest_descent_rate` |
 
 ## Checks and tolerances
 
@@ -78,6 +85,13 @@ The symmetric test matrix is $A = H \operatorname{diag}(\lambda) H$ with the ele
 | `test_hilbert_condition_grows_exponentially` | the growth of $\ln\kappa + \frac12\ln n$ from $n = 10$ to 11 against $4\ln(1 + \sqrt2)$ | 1 % |
 | `test_digits_lost_by_elimination` | $n = 2, \dots, 11$: the relative error of the solution | $\le n\kappa 2^{-52}$ |
 | `test_singular_and_wrong_input` | a singular matrix, an exchange of rows, wrong sizes | exact |
+| `test_steps_equal_the_number_of_distinct_eigenvalues` | $m = 1, \dots, 6$ distinct eigenvalues, 40 rows: error after $m$ and after $m - 1$ steps | $\le 1 \times 10^{-10}$; $> 1 \times 10^{-6}$ |
+| `test_residuals_and_directions` | cosines between the residuals and, in the $A$ inner product, between the directions of 12 steps, $\kappa = 100$ | $1 \times 10^{-10}$ |
+| `test_best_point_of_the_krylov_space` | $x_k$ against the normal equations of $b, \dots, A^{k-1}b$, $k = 1, \dots, 5$ | $1 \times 10^{-8}$ (relative $A$-norm) |
+| `test_error_stays_below_the_bound` | ten problems with 64 rows: error against $2q^k$ in every step while the bound is above $10^{-11}$; error against that of the step before | $\le$; $\le$ (rounding $10^{-12}$) |
+| `test_chebyshev_spectrum_reaches_the_bound` | $\kappa = 100$, $k = 1, \dots, 10$: error against $2/(q^k + q^{-k})$ | $1 \times 10^{-8}$ (relative) |
+| `test_steepest_descent_rate` | $\kappa = 50$: factor per step against $\frac{49}{51}$; 100 steps from the worst start against its power | $\le$ (rounding $10^{-10}$); $1 \times 10^{-10}$ (relative) |
+| `test_wrong_input` | an indefinite matrix, a zero right side, wrong sizes | exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
