@@ -257,7 +257,8 @@ int main(int argc, char **argv)
               figs_qr() |
               figs_svd() |
               figs_condition() |
-              figs_cg();
+              figs_cg() |
+              figs_stationary();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

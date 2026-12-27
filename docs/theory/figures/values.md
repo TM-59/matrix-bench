@@ -114,3 +114,7 @@ Symmetric matrix H diag(10, lambda2, 3, 1, -0.5) H with u = (1, 2, 3, 4, 5); non
 | cg bound | kappa = 100, step 20 | conjugate gradients 7.32e-04, bound 3.61e-02; steepest descent 7.09e-03, bound 6.70e-01 |
 | cg bound | kappa = 100, step 40 | conjugate gradients 5.09e-08, bound 6.53e-04; steepest descent 1.63e-03, bound 4.49e-01 |
 | cg bound | kappa = 100, step 60 | conjugate gradients 7.03e-16, bound 1.18e-05; steepest descent 8.22e-04, bound 3.01e-01 |
+| stationary rate | Jacobi, n = 20 | rate over steps 200 to 400: 0.988830824, radius 0.988830826 |
+| stationary rate | Gauss-Seidel, n = 20 | rate over steps 200 to 400: 0.977786400, radius 0.977786403 |
+| stationary square | 60 tridiagonal matrices, n = 6 | largest relative distance from the square 2.4e-15 |
+| stationary dominance | 80 matrices, n = 15 | largest radius / q: Jacobi 1.000000, Gauss-Seidel 0.237384 |

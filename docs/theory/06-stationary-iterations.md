@@ -28,7 +28,7 @@ For the second difference matrix with $n$ rows $\rho(G_J) = \cos\frac{\pi}{n+1}$
 
 ![Spectral radii of the two methods](figures/stationary-square.svg)
 
-*Figure: $\rho(G_{GS})$ against $\rho(G_J)$ for 60 random tridiagonal matrices, on the parabola, and for 60 random full matrices, scattered.*
+*Figure: $\rho(G_{GS})$ against $\rho(G_J)$ for 60 random tridiagonal matrices, on the parabola, and for 60 random full symmetric matrices. Those of the full ones that lie close to the parabola have a positive dominant eigenvalue of $G_J$; the ones far below it have a negative one.*
 
 **Assumptions and where they break.** The square law includes divergence: when $\rho(G_J) > 1$, Gauss–Seidel diverges twice as fast. On a parallel computer Jacobi can win all the same, because all its unknowns can be computed at once.
 
@@ -44,7 +44,7 @@ For the second difference matrix with $n$ rows $\rho(G_J) = \cos\frac{\pi}{n+1}$
 
 ![Radius against the dominance](figures/stationary-dominance.svg)
 
-*Figure: the radii of both methods for random matrices with 15 rows against $q$; all are below the line $\rho = q$.*
+*Figure: the radii of both methods for random matrices with 15 rows against $q$; none is above the line $\rho = q$. Every other matrix has entries of one sign; for these $q$ itself is an eigenvalue of $G_J$, and the points of Jacobi lie on the line.*
 
 **Assumptions and where they break.** Both conditions are sufficient, not necessary: the second difference matrix has $q = 1$, and both methods converge.
 

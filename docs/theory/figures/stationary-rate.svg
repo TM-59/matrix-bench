@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" width="720" height="472" font-family="sans-serif" font-size="12">
+<rect width="720" height="472" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Second difference matrix, n = 20</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-5</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">81</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">-3.9</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">162</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">-2.8</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">243</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">-1.7</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">324</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">-0.6</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">405</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">0.5</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">step</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">log10 of the relative error</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,92.2 85.6,95.1 101.1,97.9 116.7,100.7 132.2,103.6 147.8,106.4 163.3,109.2 178.9,112.1 194.4,114.9 210.0,117.8 225.6,120.6 241.1,123.4 256.7,126.3 272.2,129.1 287.8,131.9 303.3,134.8 318.9,137.6 334.4,140.5 350.0,143.3 365.6,146.1 381.1,149.0 396.7,151.8 412.2,154.7 427.8,157.5 443.3,160.3 458.9,163.2 474.4,166.0 490.0,168.8 505.6,171.7 521.1,174.5 536.7,177.4 552.2,180.2 567.8,183.0 583.3,185.9 598.9,188.7 614.4,191.6 630.0,194.4 645.6,197.2 661.1,200.1 676.7,202.9 692.2,205.7 "/>
+<circle cx="70.0" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="85.6" cy="90.4" r="3.5" fill="#1f77b4"/>
+<circle cx="101.1" cy="95.8" r="3.5" fill="#1f77b4"/>
+<circle cx="116.7" cy="99.7" r="3.5" fill="#1f77b4"/>
+<circle cx="132.2" cy="103.1" r="3.5" fill="#1f77b4"/>
+<circle cx="147.8" cy="106.1" r="3.5" fill="#1f77b4"/>
+<circle cx="163.3" cy="109.1" r="3.5" fill="#1f77b4"/>
+<circle cx="178.9" cy="112.0" r="3.5" fill="#1f77b4"/>
+<circle cx="194.4" cy="114.9" r="3.5" fill="#1f77b4"/>
+<circle cx="210.0" cy="117.7" r="3.5" fill="#1f77b4"/>
+<circle cx="225.6" cy="120.6" r="3.5" fill="#1f77b4"/>
+<circle cx="241.1" cy="123.4" r="3.5" fill="#1f77b4"/>
+<circle cx="256.7" cy="126.3" r="3.5" fill="#1f77b4"/>
+<circle cx="272.2" cy="129.1" r="3.5" fill="#1f77b4"/>
+<circle cx="287.8" cy="131.9" r="3.5" fill="#1f77b4"/>
+<circle cx="303.3" cy="134.8" r="3.5" fill="#1f77b4"/>
+<circle cx="318.9" cy="137.6" r="3.5" fill="#1f77b4"/>
+<circle cx="334.4" cy="140.5" r="3.5" fill="#1f77b4"/>
+<circle cx="350.0" cy="143.3" r="3.5" fill="#1f77b4"/>
+<circle cx="365.6" cy="146.1" r="3.5" fill="#1f77b4"/>
+<circle cx="381.1" cy="149.0" r="3.5" fill="#1f77b4"/>
+<circle cx="396.7" cy="151.8" r="3.5" fill="#1f77b4"/>
+<circle cx="412.2" cy="154.7" r="3.5" fill="#1f77b4"/>
+<circle cx="427.8" cy="157.5" r="3.5" fill="#1f77b4"/>
+<circle cx="443.3" cy="160.3" r="3.5" fill="#1f77b4"/>
+<circle cx="458.9" cy="163.2" r="3.5" fill="#1f77b4"/>
+<circle cx="474.4" cy="166.0" r="3.5" fill="#1f77b4"/>
+<circle cx="490.0" cy="168.8" r="3.5" fill="#1f77b4"/>
+<circle cx="505.6" cy="171.7" r="3.5" fill="#1f77b4"/>
+<circle cx="521.1" cy="174.5" r="3.5" fill="#1f77b4"/>
+<circle cx="536.7" cy="177.4" r="3.5" fill="#1f77b4"/>
+<circle cx="552.2" cy="180.2" r="3.5" fill="#1f77b4"/>
+<circle cx="567.8" cy="183.0" r="3.5" fill="#1f77b4"/>
+<circle cx="583.3" cy="185.9" r="3.5" fill="#1f77b4"/>
+<circle cx="598.9" cy="188.7" r="3.5" fill="#1f77b4"/>
+<circle cx="614.4" cy="191.6" r="3.5" fill="#1f77b4"/>
+<circle cx="630.0" cy="194.4" r="3.5" fill="#1f77b4"/>
+<circle cx="645.6" cy="197.2" r="3.5" fill="#1f77b4"/>
+<circle cx="661.1" cy="200.1" r="3.5" fill="#1f77b4"/>
+<circle cx="676.7" cy="202.9" r="3.5" fill="#1f77b4"/>
+<circle cx="692.2" cy="205.7" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,123.1 85.6,128.8 101.1,134.4 116.7,140.1 132.2,145.8 147.8,151.5 163.3,157.1 178.9,162.8 194.4,168.5 210.0,174.2 225.6,179.8 241.1,185.5 256.7,191.2 272.2,196.9 287.8,202.6 303.3,208.2 318.9,213.9 334.4,219.6 350.0,225.3 365.6,230.9 381.1,236.6 396.7,242.3 412.2,248.0 427.8,253.6 443.3,259.3 458.9,265.0 474.4,270.7 490.0,276.3 505.6,282.0 521.1,287.7 536.7,293.4 552.2,299.0 567.8,304.7 583.3,310.4 598.9,316.1 614.4,321.8 630.0,327.4 645.6,333.1 661.1,338.8 676.7,344.5 692.2,350.1 "/>
+<circle cx="70.0" cy="73.1" r="3.5" fill="#d62728"/>
+<circle cx="85.6" cy="114.5" r="3.5" fill="#d62728"/>
+<circle cx="101.1" cy="127.3" r="3.5" fill="#d62728"/>
+<circle cx="116.7" cy="137.0" r="3.5" fill="#d62728"/>
+<circle cx="132.2" cy="144.4" r="3.5" fill="#d62728"/>
+<circle cx="147.8" cy="150.9" r="3.5" fill="#d62728"/>
+<circle cx="163.3" cy="156.9" r="3.5" fill="#d62728"/>
+<circle cx="178.9" cy="162.7" r="3.5" fill="#d62728"/>
+<circle cx="194.4" cy="168.4" r="3.5" fill="#d62728"/>
+<circle cx="210.0" cy="174.1" r="3.5" fill="#d62728"/>
+<circle cx="225.6" cy="179.8" r="3.5" fill="#d62728"/>
+<circle cx="241.1" cy="185.5" r="3.5" fill="#d62728"/>
+<circle cx="256.7" cy="191.2" r="3.5" fill="#d62728"/>
+<circle cx="272.2" cy="196.9" r="3.5" fill="#d62728"/>
+<circle cx="287.8" cy="202.6" r="3.5" fill="#d62728"/>
+<circle cx="303.3" cy="208.2" r="3.5" fill="#d62728"/>
+<circle cx="318.9" cy="213.9" r="3.5" fill="#d62728"/>
+<circle cx="334.4" cy="219.6" r="3.5" fill="#d62728"/>
+<circle cx="350.0" cy="225.3" r="3.5" fill="#d62728"/>
+<circle cx="365.6" cy="230.9" r="3.5" fill="#d62728"/>
+<circle cx="381.1" cy="236.6" r="3.5" fill="#d62728"/>
+<circle cx="396.7" cy="242.3" r="3.5" fill="#d62728"/>
+<circle cx="412.2" cy="248.0" r="3.5" fill="#d62728"/>
+<circle cx="427.8" cy="253.6" r="3.5" fill="#d62728"/>
+<circle cx="443.3" cy="259.3" r="3.5" fill="#d62728"/>
+<circle cx="458.9" cy="265.0" r="3.5" fill="#d62728"/>
+<circle cx="474.4" cy="270.7" r="3.5" fill="#d62728"/>
+<circle cx="490.0" cy="276.3" r="3.5" fill="#d62728"/>
+<circle cx="505.6" cy="282.0" r="3.5" fill="#d62728"/>
+<circle cx="521.1" cy="287.7" r="3.5" fill="#d62728"/>
+<circle cx="536.7" cy="293.4" r="3.5" fill="#d62728"/>
+<circle cx="552.2" cy="299.0" r="3.5" fill="#d62728"/>
+<circle cx="567.8" cy="304.7" r="3.5" fill="#d62728"/>
+<circle cx="583.3" cy="310.4" r="3.5" fill="#d62728"/>
+<circle cx="598.9" cy="316.1" r="3.5" fill="#d62728"/>
+<circle cx="614.4" cy="321.8" r="3.5" fill="#d62728"/>
+<circle cx="630.0" cy="327.4" r="3.5" fill="#d62728"/>
+<circle cx="645.6" cy="333.1" r="3.5" fill="#d62728"/>
+<circle cx="661.1" cy="338.8" r="3.5" fill="#d62728"/>
+<circle cx="676.7" cy="344.5" r="3.5" fill="#d62728"/>
+<circle cx="692.2" cy="350.1" r="3.5" fill="#d62728"/>
+</g>
+<rect x="70" y="420" width="630" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#1f77b4" stroke-width="2"/><text x="98" y="437" fill="#222">slope of cos(pi / 21)</text>
+<circle cx="399" cy="433" r="4" fill="#1f77b4"/><text x="413" y="437" fill="#222">Jacobi</text>
+<line x1="76" y1="451" x2="92" y2="451" stroke="#d62728" stroke-width="2"/><text x="98" y="455" fill="#222">slope of cos^2(pi / 21)</text>
+<circle cx="399" cy="451" r="4" fill="#d62728"/><text x="413" y="455" fill="#222">Gauss-Seidel</text>
+</svg>

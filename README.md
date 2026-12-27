@@ -83,6 +83,19 @@ For symmetric positive definite matrices: each step finds the best point of a sp
 | 40 | $5.1 \times 10^{-8}$ | $6.5 \times 10^{-4}$ | $1.6 \times 10^{-3}$ | 0.45 |
 | 60 | $7.0 \times 10^{-16}$ | $1.2 \times 10^{-5}$ | $8.2 \times 10^{-4}$ | 0.30 |
 
+### Jacobi and Gauss–Seidel iteration
+
+Solve each equation for its own unknown and repeat. The error falls by the spectral radius of the iteration matrix per step ([src/stationary.c](src/stationary.c), theory in [docs/theory/06-stationary-iterations.md](docs/theory/06-stationary-iterations.md)).
+
+![Error of both methods for the second difference matrix](docs/theory/figures/stationary-rate.svg)
+
+| Second difference matrix, $n = 20$ | Spectral radius | Observed factor per step, steps 320 to 480 |
+|---|---|---|
+| Jacobi | $\cos\frac{\pi}{21} = 0.988830826$ | 0.988830826 |
+| Gauss–Seidel | $\cos^2\frac{\pi}{21} = 0.977786403$ | 0.977786403 |
+
+Neither method is better in general: for one $3 \times 3$ matrix of the tests Jacobi is exact after three steps while Gauss–Seidel in the long run doubles the error in every step.
+
 ## Running
 
 ```sh
@@ -97,7 +110,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Linear algebra and numerical analysis: Jacobi and Gauss–Seidel iteration, Newton–Cotes and Gauss quadrature orders, Runge phenomenon and Chebyshev nodes, Gershgorin circle theorem.
+Linear algebra and numerical analysis: Newton–Cotes and Gauss quadrature orders, Runge phenomenon and Chebyshev nodes, Gershgorin circle theorem.
 
 ## License
 

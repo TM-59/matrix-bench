@@ -15,5 +15,6 @@ int figs_qr(void);
 int figs_svd(void);
 int figs_condition(void);
 int figs_cg(void);
+int figs_stationary(void);
 
 #endif
