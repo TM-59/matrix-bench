@@ -13,6 +13,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 3. [Singular values and low-rank approximation](03-svd.md) — the decomposition, the error of the first k terms, why nothing of that rank is closer
 4. [Condition number and error amplification](04-condition.md) — a wrong right side, a wrong matrix, the Hilbert matrix
 5. [Conjugate gradients](05-conjugate-gradients.md) — steps and distinct eigenvalues, the best point of a growing space, the square root of the condition number
+6. [Jacobi and Gauss–Seidel iteration](06-stationary-iterations.md) — the spectral radius as the rate, which method is faster, two sufficient conditions
 
 ## How the pieces depend on each other
 
@@ -33,6 +34,9 @@ flowchart TD
     S14["S14 CG: the best point of the Krylov space"] --> S13["S13 m distinct eigenvalues: m steps"]
     S14 --> S15["S15 error at most 2 ((sqrt kappa - 1) / (sqrt kappa + 1))^k"]
     S10 --> S15
+    S05 --> S16["S16 Jacobi, Gauss-Seidel: the rate is the spectral radius"]
+    S16 --> S17["S17 tridiagonal: the radius of Gauss-Seidel is that of Jacobi squared"]
+    S16 --> S18["S18 diagonal dominance or positive definite: convergence"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -54,6 +58,9 @@ flowchart TD
 | S13 | Conjugate gradients ends after as many steps as $A$ has distinct eigenvalues | [5](05-conjugate-gradients.md) | `figures/cg-distinct.svg` | `src/cg.c#cg_start`, `src/cg.c#cg_step` | `tests/test_cg.c#test_steps_equal_the_number_of_distinct_eigenvalues`, `tests/test_cg.c#test_wrong_input` |
 | S14 | Residuals are perpendicular, directions conjugate, and $x_k$ is the best point of $\mathrm{span}\{b, \dots, A^{k-1}b\}$ | [5](05-conjugate-gradients.md) | `figures/cg-orthogonal.svg` | `src/cg.c#cg_step` | `tests/test_cg.c#test_residuals_and_directions`, `tests/test_cg.c#test_best_point_of_the_krylov_space` |
 | S15 | $\lVert e_k\rVert_A \le \frac{2}{q^k + q^{-k}}\lVert e_0\rVert_A$ with $q = \frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}$, reached for special problems; steepest descent has $\big(\frac{\kappa - 1}{\kappa + 1}\big)^k$ | [5](05-conjugate-gradients.md) | `figures/cg-bound.svg` | `src/cg.c#cg_bound`, `src/cg.c#steepest_bound`, `src/cg.c#steepest_step`, `src/cg.c#a_norm` | `tests/test_cg.c#test_error_stays_below_the_bound`, `tests/test_cg.c#test_chebyshev_spectrum_reaches_the_bound`, `tests/test_cg.c#test_steepest_descent_rate` |
+| S16 | The error falls by $\rho(G)$ per step in the long run; for the second difference matrix $\rho(G_J) = \cos\frac{\pi}{n+1}$, $\rho(G_{GS}) = \cos^2\frac{\pi}{n+1}$ | [6](06-stationary-iterations.md) | `figures/stationary-rate.svg` | `src/stationary.c#jacobi_step`, `src/stationary.c#gauss_seidel_step`, `src/stationary.c#iteration_matrix`, `src/stationary.c#spectral_radius` | `tests/test_stationary.c#test_observed_rate_is_the_spectral_radius`, `tests/test_stationary.c#test_divergence_at_the_spectral_radius`, `tests/test_stationary.c#test_wrong_input` |
+| S17 | $\rho(G_{GS}) = \rho(G_J)^2$ for tridiagonal matrices; in general neither method's convergence implies the other's | [6](06-stationary-iterations.md) | `figures/stationary-square.svg` | `src/stationary.c#iteration_matrix`, `src/stationary.c#spectral_radius` | `tests/test_stationary.c#test_gauss_seidel_is_twice_as_fast_on_tridiagonal_matrices`, `tests/test_stationary.c#test_neither_method_implies_the_other` |
+| S18 | With row sums $q < 1$ both methods lower the largest error by the factor $q$ or more per step; Gauss–Seidel converges for every symmetric positive definite matrix | [6](06-stationary-iterations.md) | `figures/stationary-dominance.svg` | `src/stationary.c#dominance` | `tests/test_stationary.c#test_diagonal_dominance_contracts`, `tests/test_stationary.c#test_positive_definite_matrices` |
 
 ## Checks and tolerances
 
@@ -92,6 +99,13 @@ The symmetric test matrix is $A = H \operatorname{diag}(\lambda) H$ with the ele
 | `test_chebyshev_spectrum_reaches_the_bound` | $\kappa = 100$, $k = 1, \dots, 10$: error against $2/(q^k + q^{-k})$ | $1 \times 10^{-8}$ (relative) |
 | `test_steepest_descent_rate` | $\kappa = 50$: factor per step against $\frac{49}{51}$; 100 steps from the worst start against its power | $\le$ (rounding $10^{-10}$); $1 \times 10^{-10}$ (relative) |
 | `test_wrong_input` | an indefinite matrix, a zero right side, wrong sizes | exact |
+| `test_observed_rate_is_the_spectral_radius` | second difference matrix, $n = 5, \dots, 20$: $\rho$ by the QR algorithm against $\cos\frac{\pi}{n+1}$ and its square; the observed factor per step against the same | $1 \times 10^{-10}$; $1 \times 10^{-6}$ (relative) |
+| `test_divergence_at_the_spectral_radius` | $\rho(G_J) = 1.6$: the radius and the observed growth per step | $1 \times 10^{-10}$; $1 \times 10^{-6}$ (relative) |
+| `test_gauss_seidel_is_twice_as_fast_on_tridiagonal_matrices` | five random symmetric tridiagonal matrices, $n = 12$: $\rho(G_{GS})$ against $\rho(G_J)^2$ | $1 \times 10^{-8}$ (relative) |
+| `test_neither_method_implies_the_other` | two $3 \times 3$ matrices: radii against 0 and 2, $\frac{\sqrt5}{2}$ and $\frac12$; Jacobi after three steps | $10^{-4}$ (triple 0), $10^{-10}$, $10^{-10}$, $10^{-7}$ (double $\frac12$); exact |
+| `test_diagonal_dominance_contracts` | 30 random matrices, $q = 0.5, 0.9, 0.99$: the largest error against $q$ times that before, 20 steps of both methods; the radii against $q$ | $\le$ (rounding $10^{-14}$) |
+| `test_positive_definite_matrices` | 30 random matrices, $\kappa = 100$: $\rho(G_{GS})$ against 1, $e^{\mathsf T}Ae$ against that before; Jacobi diverges for some | strict |
+| `test_wrong_input` | a zero on the diagonal, wrong sizes | exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
