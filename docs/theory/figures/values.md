@@ -77,3 +77,44 @@ Symmetric matrix H diag(10, lambda2, 3, 1, -0.5) H with u = (1, 2, 3, 4, 5); non
 | svd rivals | rank 3, h = 1e-02 | excess 1.10e-06 (2-norm), 1.93e-04 (Frobenius) |
 | svd rivals | rank 3, h = 1e-01 | excess 9.27e-04 (2-norm), 1.87e-02 (Frobenius) |
 | svd rivals | rank 3, h = 1e+00 | excess 2.32e-01 (2-norm), 2.35e-01 (Frobenius) |
+| condition amplification | kappa = 1e0 | worst case 1, largest of 2000 random 1, median 1 |
+| condition amplification | kappa = 1e1 | worst case 10, largest of 2000 random 5.024, median 0.997 |
+| condition amplification | kappa = 1e2 | worst case 100, largest of 2000 random 10.72, median 0.9824 |
+| condition amplification | kappa = 1e3 | worst case 1000, largest of 2000 random 12.27, median 0.9582 |
+| condition amplification | kappa = 1e4 | worst case 10000, largest of 2000 random 32.47, median 1.009 |
+| condition amplification | kappa = 1e5 | worst case 100000, largest of 2000 random 65.98, median 0.9866 |
+| condition amplification | kappa = 1e6 | worst case 1000000, largest of 2000 random 36.72, median 1.026 |
+| condition matrix | kappa e = 0.20 | bound 0.250000, worst change 0.250000, largest of 200 random 0.1134 |
+| condition matrix | kappa e = 0.50 | bound 1.000000, worst change 1.000000, largest of 200 random 0.5411 |
+| condition matrix | kappa e = 0.80 | bound 4.000000, worst change 4.000000, largest of 200 random 0.5326 |
+| condition hilbert | n = 2 | kappa 1.9281e+01, relative error of the solution 5.7e-16 |
+| condition hilbert | n = 3 | kappa 5.2406e+02, relative error of the solution 8.0e-15 |
+| condition hilbert | n = 4 | kappa 1.5514e+04, relative error of the solution 3.9e-13 |
+| condition hilbert | n = 5 | kappa 4.7661e+05, relative error of the solution 3.5e-13 |
+| condition hilbert | n = 6 | kappa 1.4951e+07, relative error of the solution 3.1e-10 |
+| condition hilbert | n = 7 | kappa 4.7537e+08, relative error of the solution 1.4e-08 |
+| condition hilbert | n = 8 | kappa 1.5258e+10, relative error of the solution 2.2e-07 |
+| condition hilbert | n = 9 | kappa 4.9315e+11, relative error of the solution 1.0e-05 |
+| condition hilbert | n = 10 | kappa 1.6026e+13, relative error of the solution 1.6e-04 |
+| condition hilbert | n = 11 | kappa 5.2307e+14, relative error of the solution 4.6e-03 |
+| condition hilbert | n = 12 | kappa 1.7132e+16, relative error of the solution 1.7e-01 |
+| cg distinct | 2 eigenvalues, step 1 | relative error 2.5e-01 |
+| cg distinct | 2 eigenvalues, step 2 | relative error 7.3e-16 |
+| cg distinct | 4 eigenvalues, step 3 | relative error 5.6e-02 |
+| cg distinct | 4 eigenvalues, step 4 | relative error 2.9e-15 |
+| cg distinct | 6 eigenvalues, step 5 | relative error 3.0e-02 |
+| cg distinct | 6 eigenvalues, step 6 | relative error 2.8e-14 |
+| cg orthogonal | kappa = 1e+02, step 20 | largest cosine 7.7e-11, relative error 3.7e-03 |
+| cg orthogonal | kappa = 1e+02, step 40 | largest cosine 2.4e-01, relative error 7.3e-06 |
+| cg orthogonal | kappa = 1e+02, step 60 | largest cosine 2.9e-01, relative error 5.3e-09 |
+| cg orthogonal | kappa = 1e+04, step 20 | largest cosine 3.1e-03, relative error 2.7e-02 |
+| cg orthogonal | kappa = 1e+04, step 40 | largest cosine 1.5e-01, relative error 7.1e-03 |
+| cg orthogonal | kappa = 1e+04, step 60 | largest cosine 1.1e-01, relative error 2.6e-03 |
+| cg bound | kappa = 100, step 0 | conjugate gradients 1.00e+00, bound 2.00e+00; steepest descent 1.00e+00, bound 1.00e+00 |
+| cg bound | kappa = 100, step 20 | conjugate gradients 7.32e-04, bound 3.61e-02; steepest descent 7.09e-03, bound 6.70e-01 |
+| cg bound | kappa = 100, step 40 | conjugate gradients 5.09e-08, bound 6.53e-04; steepest descent 1.63e-03, bound 4.49e-01 |
+| cg bound | kappa = 100, step 60 | conjugate gradients 7.03e-16, bound 1.18e-05; steepest descent 8.22e-04, bound 3.01e-01 |
+| stationary rate | Jacobi, n = 20 | rate over steps 200 to 400: 0.988830824, radius 0.988830826 |
+| stationary rate | Gauss-Seidel, n = 20 | rate over steps 200 to 400: 0.977786400, radius 0.977786403 |
+| stationary square | 60 tridiagonal matrices, n = 6 | largest relative distance from the square 2.4e-15 |
+| stationary dominance | 80 matrices, n = 15 | largest radius / q: Jacobi 1.000000, Gauss-Seidel 0.237384 |

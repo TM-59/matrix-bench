@@ -57,6 +57,45 @@ $A = U\Sigma V^{\mathsf T}$, computed by rotating pairs of columns until all are
 
 The 2-norm in this table is the root of the largest eigenvalue of $E^{\mathsf T}E$ by the QR algorithm, not a singular value.
 
+### Condition number
+
+A relative error in $b$ can grow by the factor $\kappa = \sigma_1/\sigma_n$ on its way to the solution of $Ax = b$, never by more, and it does so when $b$ and the error point along the largest and the smallest stretch ([src/condition.c](src/condition.c), theory in [docs/theory/04-condition.md](docs/theory/04-condition.md)).
+
+![Amplification against the condition number](docs/theory/figures/condition-amplification.svg)
+
+| $\kappa$ ($8 \times 8$ matrix) | Worst case, measured | Largest of 2000 random pairs |
+|---|---|---|
+| $10^2$ | 100.000000 | 10.7 |
+| $10^4$ | 10000.0000 | 32.5 |
+| $10^6$ | 1000000.00 | 36.7 |
+
+The Hilbert matrix with 11 rows has $\kappa = 5.2 \times 10^{14}$: the solution by elimination keeps two of its sixteen digits.
+
+### Conjugate gradients
+
+For symmetric positive definite matrices: each step finds the best point of a space that grows by one product with $A$. The error in the $A$-norm stays below $2q^k$ with $q = \frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}$ ([src/cg.c](src/cg.c), theory in [docs/theory/05-conjugate-gradients.md](docs/theory/05-conjugate-gradients.md)).
+
+![Error and bound of conjugate gradients and steepest descent](docs/theory/figures/cg-bound.svg)
+
+| Step, $\kappa = 100$, 64 even eigenvalues | Conjugate gradients | Bound $2q^k$ | Steepest descent | Its bound |
+|---|---|---|---|---|
+| 20 | $7.3 \times 10^{-4}$ | $3.6 \times 10^{-2}$ | $7.1 \times 10^{-3}$ | 0.67 |
+| 40 | $5.1 \times 10^{-8}$ | $6.5 \times 10^{-4}$ | $1.6 \times 10^{-3}$ | 0.45 |
+| 60 | $7.0 \times 10^{-16}$ | $1.2 \times 10^{-5}$ | $8.2 \times 10^{-4}$ | 0.30 |
+
+### Jacobi and Gauss–Seidel iteration
+
+Solve each equation for its own unknown and repeat. The error falls by the spectral radius of the iteration matrix per step ([src/stationary.c](src/stationary.c), theory in [docs/theory/06-stationary-iterations.md](docs/theory/06-stationary-iterations.md)).
+
+![Error of both methods for the second difference matrix](docs/theory/figures/stationary-rate.svg)
+
+| Second difference matrix, $n = 20$ | Spectral radius | Observed factor per step, steps 320 to 480 |
+|---|---|---|
+| Jacobi | $\cos\frac{\pi}{21} = 0.988830826$ | 0.988830826 |
+| Gauss–Seidel | $\cos^2\frac{\pi}{21} = 0.977786403$ | 0.977786403 |
+
+Neither method is better in general: for one $3 \times 3$ matrix of the tests Jacobi is exact after three steps while Gauss–Seidel in the long run doubles the error in every step.
+
 ## Running
 
 ```sh
@@ -71,7 +110,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Linear algebra and numerical analysis: Condition number and error amplification, Conjugate gradient convergence, Jacobi and Gauss–Seidel iteration, Newton–Cotes and Gauss quadrature orders, Runge phenomenon and Chebyshev nodes, Gershgorin circle theorem.
+Linear algebra and numerical analysis: Newton–Cotes and Gauss quadrature orders, Runge phenomenon and Chebyshev nodes, Gershgorin circle theorem.
 
 ## License
 
