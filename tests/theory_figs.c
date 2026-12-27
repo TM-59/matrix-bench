@@ -255,7 +255,8 @@ int main(int argc, char **argv)
                     "/ sqrt(n).\n\n| Figure | Point | Value |\n|---|---|---|\n");
     int bad = convergence() | rate() | rayleigh() | residual() |
               figs_qr() |
-              figs_svd();
+              figs_svd() |
+              figs_condition();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

@@ -13,5 +13,6 @@ const char *fig_path(const char *name);
 /* One generator per model; each returns 0 on success. */
 int figs_qr(void);
 int figs_svd(void);
+int figs_condition(void);
 
 #endif

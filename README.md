@@ -57,6 +57,20 @@ $A = U\Sigma V^{\mathsf T}$, computed by rotating pairs of columns until all are
 
 The 2-norm in this table is the root of the largest eigenvalue of $E^{\mathsf T}E$ by the QR algorithm, not a singular value.
 
+### Condition number
+
+A relative error in $b$ can grow by the factor $\kappa = \sigma_1/\sigma_n$ on its way to the solution of $Ax = b$, never by more, and it does so when $b$ and the error point along the largest and the smallest stretch ([src/condition.c](src/condition.c), theory in [docs/theory/04-condition.md](docs/theory/04-condition.md)).
+
+![Amplification against the condition number](docs/theory/figures/condition-amplification.svg)
+
+| $\kappa$ ($8 \times 8$ matrix) | Worst case, measured | Largest of 2000 random pairs |
+|---|---|---|
+| $10^2$ | 100.000000 | 10.7 |
+| $10^4$ | 10000.0000 | 32.5 |
+| $10^6$ | 1000000.00 | 36.7 |
+
+The Hilbert matrix with 11 rows has $\kappa = 5.2 \times 10^{14}$: the solution by elimination keeps two of its sixteen digits.
+
 ## Running
 
 ```sh
@@ -71,7 +85,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Linear algebra and numerical analysis: Condition number and error amplification, Conjugate gradient convergence, Jacobi and Gauss–Seidel iteration, Newton–Cotes and Gauss quadrature orders, Runge phenomenon and Chebyshev nodes, Gershgorin circle theorem.
+Linear algebra and numerical analysis: Conjugate gradient convergence, Jacobi and Gauss–Seidel iteration, Newton–Cotes and Gauss quadrature orders, Runge phenomenon and Chebyshev nodes, Gershgorin circle theorem.
 
 ## License
 
