@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" width="720" height="454" font-family="sans-serif" font-size="12">
+<rect width="720" height="454" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Eigenvalues of a random circulant matrix, n = 32</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-7</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-5</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">-4.6</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">-3</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">-2.2</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">-1</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">0.2</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">1</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">2.6</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">3</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">5</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">5</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">real part</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">imaginary part</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="614.0,204.0 505.7,130.4 490.2,321.2 312.9,95.6 444.3,165.8 477.9,198.3 447.1,198.6 353.1,76.8 123.7,151.2 404.0,157.2 418.7,203.6 399.7,98.9 473.7,121.9 564.1,145.5 528.6,318.0 334.5,178.2 599.5,204.0 334.5,229.8 528.6,90.0 564.1,262.5 473.7,286.1 399.7,309.1 418.7,204.4 404.0,250.8 123.7,256.8 353.1,331.2 447.1,209.4 477.9,209.7 444.3,242.2 312.9,312.4 490.2,86.8 505.7,277.6 614.0,204.0 "/>
+<circle cx="123.7" cy="151.2" r="3.5" fill="#d62728"/>
+<circle cx="123.7" cy="256.8" r="3.5" fill="#d62728"/>
+<circle cx="312.9" cy="95.6" r="3.5" fill="#d62728"/>
+<circle cx="312.9" cy="312.4" r="3.5" fill="#d62728"/>
+<circle cx="353.1" cy="76.8" r="3.5" fill="#d62728"/>
+<circle cx="353.1" cy="331.2" r="3.5" fill="#d62728"/>
+<circle cx="528.6" cy="90.0" r="3.5" fill="#d62728"/>
+<circle cx="528.6" cy="318.0" r="3.5" fill="#d62728"/>
+<circle cx="490.2" cy="86.8" r="3.5" fill="#d62728"/>
+<circle cx="490.2" cy="321.2" r="3.5" fill="#d62728"/>
+<circle cx="399.7" cy="98.9" r="3.5" fill="#d62728"/>
+<circle cx="399.7" cy="309.1" r="3.5" fill="#d62728"/>
+<circle cx="614.0" cy="204.0" r="3.5" fill="#d62728"/>
+<circle cx="599.5" cy="204.0" r="3.5" fill="#d62728"/>
+<circle cx="564.1" cy="145.5" r="3.5" fill="#d62728"/>
+<circle cx="564.1" cy="262.5" r="3.5" fill="#d62728"/>
+<circle cx="505.7" cy="130.4" r="3.5" fill="#d62728"/>
+<circle cx="505.7" cy="277.6" r="3.5" fill="#d62728"/>
+<circle cx="473.7" cy="121.9" r="3.5" fill="#d62728"/>
+<circle cx="473.7" cy="286.1" r="3.5" fill="#d62728"/>
+<circle cx="334.5" cy="178.2" r="3.5" fill="#d62728"/>
+<circle cx="334.5" cy="229.8" r="3.5" fill="#d62728"/>
+<circle cx="404.0" cy="157.2" r="3.5" fill="#d62728"/>
+<circle cx="404.0" cy="250.8" r="3.5" fill="#d62728"/>
+<circle cx="444.3" cy="165.8" r="3.5" fill="#d62728"/>
+<circle cx="444.3" cy="242.2" r="3.5" fill="#d62728"/>
+<circle cx="477.9" cy="198.3" r="3.5" fill="#d62728"/>
+<circle cx="477.9" cy="209.7" r="3.5" fill="#d62728"/>
+<circle cx="447.1" cy="198.6" r="3.5" fill="#d62728"/>
+<circle cx="447.1" cy="209.4" r="3.5" fill="#d62728"/>
+<circle cx="418.7" cy="203.6" r="3.5" fill="#d62728"/>
+<circle cx="418.7" cy="204.4" r="3.5" fill="#d62728"/>
+</g>
+<rect x="70" y="420" width="630" height="26" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#aaaaaa" stroke-width="2"/><text x="98" y="437" fill="#222">Fourier transform of the first row</text>
+<circle cx="399" cy="433" r="4" fill="#d62728"/><text x="413" y="437" fill="#222">QR algorithm</text>
+</svg>
