@@ -88,7 +88,7 @@ The symmetric test matrix is $A = H \operatorname{diag}(\lambda) H$ with the ele
 | `test_steps_equal_the_number_of_distinct_eigenvalues` | $m = 1, \dots, 6$ distinct eigenvalues, 40 rows: error after $m$ and after $m - 1$ steps | $\le 1 \times 10^{-10}$; $> 1 \times 10^{-6}$ |
 | `test_residuals_and_directions` | cosines between the residuals and, in the $A$ inner product, between the directions of 12 steps, $\kappa = 100$ | $1 \times 10^{-10}$ |
 | `test_best_point_of_the_krylov_space` | $x_k$ against the normal equations of $b, \dots, A^{k-1}b$, $k = 1, \dots, 5$ | $1 \times 10^{-8}$ (relative $A$-norm) |
-| `test_error_stays_below_the_bound` | ten problems with 64 rows: error against $2q^k$ in every step while the bound is above $10^{-11}$; error against that of the step before | $\le$; $\le$ (rounding $10^{-12}$) |
+| `test_error_stays_below_the_bound` | 13 problems with 64 rows: error against $2q^k$ in up to 128 steps while the bound is above $10^{-11}$; error against that of the step before | $\le$; $\le$ (rounding $10^{-12}$) |
 | `test_chebyshev_spectrum_reaches_the_bound` | $\kappa = 100$, $k = 1, \dots, 10$: error against $2/(q^k + q^{-k})$ | $1 \times 10^{-8}$ (relative) |
 | `test_steepest_descent_rate` | $\kappa = 50$: factor per step against $\frac{49}{51}$; 100 steps from the worst start against its power | $\le$ (rounding $10^{-10}$); $1 \times 10^{-10}$ (relative) |
 | `test_wrong_input` | an indefinite matrix, a zero right side, wrong sizes | exact |

@@ -52,7 +52,7 @@ and for each $k$ there are a matrix and a start that reach the first bound. Stee
 
 **Code.** `cg_bound` and `steepest_bound` give the bounds, `steepest_step` one step of steepest descent, `a_norm` the norm.
 
-**Numerical check.** `test_error_stays_below_the_bound`: for even, geometric and end-heavy spectra with $\kappa = 10, \dots, 10^4$ and for the second difference matrix, each with 64 rows, the error is below $2q^k$ in every step as long as the bound is above $1 \times 10^{-11}$, and never grows. `test_chebyshev_spectrum_reaches_the_bound`: for $\kappa = 100$ and $k = 1, \dots, 10$ the special problem gives $2/(q^k + q^{-k})$ within a relative $1 \times 10^{-8}$. `test_steepest_descent_rate`: for $\kappa = 50$ each of 200 steps gains at least the factor $\frac{49}{51}$, and from the worst start 100 steps give its 100th power within $1 \times 10^{-10}$.
+**Numerical check.** `test_error_stays_below_the_bound`: for even, geometric and end-heavy spectra with $\kappa = 10, \dots, 10^4$ and for the second difference matrix, each with 64 rows, the error is below $2q^k$ in each of up to 128 steps as long as the bound is above $1 \times 10^{-11}$, and never grows. `test_chebyshev_spectrum_reaches_the_bound`: for $\kappa = 100$ and $k = 1, \dots, 10$ the special problem gives $2/(q^k + q^{-k})$ within a relative $1 \times 10^{-8}$. `test_steepest_descent_rate`: for $\kappa = 50$ each of 200 steps gains at least the factor $\frac{49}{51}$, and from the worst start 100 steps give its 100th power within $1 \times 10^{-10}$.
 
 ## References
 
